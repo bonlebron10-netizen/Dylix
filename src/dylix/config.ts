@@ -2,7 +2,7 @@
    DYLIX - the file to edit when you want to change the basics
    ============================================================ */
 
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.2.0';
 export const APP_BUILD = 'Development build';
 export const DEVELOPER = 'Dylix Developer';
 
@@ -10,18 +10,24 @@ export const DEVELOPER = 'Dylix Developer';
 export const INTRO_SECONDS = {
   text: 5, // black screen with the message
   logo: 7, // the animated DLX logo
-  loading: 45, // the dancers, with the loading bar at the bottom
+  /** The video. Fast devices get one of the first two, slower devices one of the last two. */
+  video: { fast: [80, 90], slow: [100, 110] }, // 1:20, 1:30, 1:40 or 1:50
 };
 
 /** Everything here lives in the folder: public/dylix */
 export const ART = {
-  logo: './dylix/dlx-logo.gif',
-  dancers: './dylix/dancers.mp4',
-  dancersPoster: './dylix/dancers.jpg',
-  street: './dylix/bg-street.jpg',
-  skyline: './dylix/bg-skyline.jpg',
-  garage: './dylix/bg-garage.jpg',
+  play: './dylix/bg-play.jpg',
+  servers: './dylix/bg-servers.jpg',
+  mods: './dylix/bg-mods.jpg',
+  red: './dylix/bg-red.jpg',
+  green: './dylix/bg-green.jpg',
+  highway: './dylix/bg-highway.jpg',
+  station: './dylix/bg-station.jpg',
 };
+export type ArtId = keyof typeof ART;
+
+export const LOGO = './dylix/dlx-logo.gif';
+export const INTRO_VIDEO = './dylix/intro.mp4';
 
 /** Describes the game file you will share later. See public/dylix/game-file.json */
 export const GAME_FILE_INFO = './dylix/game-file.json';

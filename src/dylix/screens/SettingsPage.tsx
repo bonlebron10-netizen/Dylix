@@ -21,7 +21,6 @@ function General() {
       <Row title="Language" note="Changes the opening, the menu and the Play screen. Other screens are in English for now."><Choice label="Language" value={settings.language} options={[['en', 'English'], ['es', 'Español'], ['fr', 'Français']]} onChange={(language) => change({ language })} /></Row>
       <Row title="Theme"><Choice label="Theme" value={settings.theme} options={[['midnight', 'Midnight'], ['black', 'Pure black']]} onChange={(theme) => change({ theme })} /></Row>
       <Row title="Accent color"><Choice label="Accent color" value={settings.accent} options={[['violet', 'Violet'], ['blue', 'Blue'], ['glitch', 'Glitch red']]} onChange={(accent) => change({ accent })} /></Row>
-      <Row title="Opening" note="The message, the DLX logo and the dancers."><Choice label="Opening" value={settings.intro} options={[['always', 'Every time'], ['once', 'Only once'], ['off', 'Off']]} onChange={(intro) => change({ intro })} /></Row>
       <Row title="First screen" note="Where Dylix starts."><Choice label="First screen" value={settings.defaultPage} options={pages.map((p) => [p, words[p]])} onChange={(defaultPage) => change({ defaultPage })} /></Row>
       <Planned title="Notifications" note="Needs Apple push notification setup." />
       <Row title="Reset settings" note="Your files and servers stay."><Button onClick={() => { resetSettings(); toast('Settings are back to the start.'); }}>Reset</Button></Row>
@@ -45,7 +44,6 @@ function Display() {
       </Row>
       <Row title="Interface animations"><Toggle label="Interface animations" on={settings.animations} onChange={(animations) => change({ animations })} /></Row>
       <Row title="Background pictures"><Toggle label="Background pictures" on={settings.backgrounds} onChange={(backgrounds) => change({ backgrounds })} /></Row>
-      <Row title="Rain on the Play screen" note="Needs animations, and medium or high quality."><Toggle label="Rain on the Play screen" on={settings.rain} onChange={(rain) => change({ rain })} /></Row>
       <Row title="Full screen and landscape" note="Set inside the iPhone app itself, so there is no switch here."><span>{size}</span></Row>
     </>
   );
@@ -55,7 +53,7 @@ function Performance({ usage }: { usage: Usage }) {
   const { settings, change } = useStore();
   return (
     <>
-      <Row title="Interface quality" note="Lower quality removes rain, blur and glow, and saves battery."><Choice label="Interface quality" value={settings.quality} options={[['low', 'Low'], ['medium', 'Medium'], ['high', 'High']]} onChange={(quality) => change({ quality })} /></Row>
+      <Row title="Interface quality" note="Lower quality removes blur and glow, and saves battery."><Choice label="Interface quality" value={settings.quality} options={[['low', 'Low'], ['medium', 'Medium'], ['high', 'High']]} onChange={(quality) => change({ quality })} /></Row>
       <Row title="Processor cores"><span>{navigator.hardwareConcurrency || 'Not available'}</span></Row>
       <Row title="Space used by Dylix"><span>{usage.space ? formatBytes(usage.space.used) : 'Not available'}</span></Row>
       <Row title="Background activity" note="Dylix does nothing while it is closed."><Status tone="good">None</Status></Row>

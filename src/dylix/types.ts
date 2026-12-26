@@ -1,3 +1,5 @@
+import type { ArtId } from './config';
+
 export type PageId = 'play' | 'servers' | 'mods' | 'files' | 'settings';
 export type Language = 'en' | 'es' | 'fr';
 
@@ -5,12 +7,10 @@ export interface Settings {
   language: Language;
   theme: 'midnight' | 'black';
   accent: 'violet' | 'blue' | 'glitch';
-  intro: 'always' | 'once' | 'off';
   defaultPage: PageId;
   animations: boolean;
   scale: 90 | 100 | 110;
   backgrounds: boolean;
-  rain: boolean;
   quality: 'low' | 'medium' | 'high';
   brightness: number;
   timeoutSeconds: 5 | 10 | 20;
@@ -74,8 +74,7 @@ export interface ServerEntry {
   /** true = example data that ships with the app, not a real server */
   demo: boolean;
   address?: string;
-  art: 'street' | 'skyline' | 'garage';
-  hue: number;
+  art: ArtId;
 }
 
 export interface ServerCheck {

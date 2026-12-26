@@ -50,7 +50,7 @@ export default function ServersPage(): React.JSX.Element {
     const clean = cleanAddress(address);
     if (!name.trim()) return setProblem('Give the server a name.');
     if (!clean) return setProblem('Use a secure address, such as https://play.example.com');
-    const s: ServerEntry = { id: `m${Date.now()}`, name: name.trim(), description: 'Added by you.', tags: [], demo: false, address: clean, art: 'street', hue: 20 };
+    const s: ServerEntry = { id: `m${Date.now()}`, name: name.trim(), description: 'Added by you.', tags: [], demo: false, address: clean, art: 'station' };
     saveMine([s, ...mine]);
     log(`Server added: ${s.name}`);
     setAdding(false); setName(''); setAddress(''); setProblem(''); setFilter('All'); setQuery('');
@@ -80,7 +80,7 @@ export default function ServersPage(): React.JSX.Element {
           {shown.map((s) => (
             <article className={`dx-card${s.featured && filter === 'All' && !text ? ' dx-card-big' : ''}`} key={s.id}>
               <button type="button" className="dx-card-open" onClick={() => setOpenId(s.id)}>
-                <img src={ART[s.art]} alt="" style={{ filter: `hue-rotate(${s.hue}deg)` }} />
+                <img src={ART[s.art]} alt="" />
                 <strong>{s.name}</strong><span>{s.description}</span>{state(s)}
               </button>
               <button type="button" className="dx-star" aria-pressed={favorites.includes(s.id)} aria-label={`Favorite ${s.name}`} onClick={() => favorite(s.id)}><Icon name="star" size={20} filled={favorites.includes(s.id)} /></button>

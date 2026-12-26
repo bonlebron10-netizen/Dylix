@@ -75,7 +75,7 @@ export default function ModsPage(): React.JSX.Element {
           {examples.map((m) => (
             <article className="dx-card" key={m.id}>
               <button type="button" className="dx-card-open" onClick={() => setOpenId(m.id)}>
-                <span className="dx-thumb" style={{ backgroundImage: `url(${ART[m.art]})`, backgroundPosition: m.position }} />
+                <span className="dx-thumb" style={{ backgroundImage: `url(${ART[m.art]})`, backgroundPosition: m.position, backgroundSize: `${m.zoom}% auto` }} />
                 <strong>{m.name}</strong><span>{m.category}</span><Status tone="idle">Example, no download</Status>
               </button>
             </article>
@@ -84,7 +84,7 @@ export default function ModsPage(): React.JSX.Element {
       )}
       {openExample && (
         <Sheet title={openExample.name} onClose={() => setOpenId(null)}>
-          <span className="dx-thumb dx-thumb-big" style={{ backgroundImage: `url(${ART[openExample.art]})`, backgroundPosition: openExample.position }} />
+          <span className="dx-thumb dx-thumb-big" style={{ backgroundImage: `url(${ART[openExample.art]})`, backgroundPosition: openExample.position, backgroundSize: `${openExample.zoom}% auto` }} />
           <p>{openExample.description}</p>
           <dl className="dx-facts">
             <div><dt>Category</dt><dd>{openExample.category}</dd></div><div><dt>Version</dt><dd>{openExample.version} (example)</dd></div>

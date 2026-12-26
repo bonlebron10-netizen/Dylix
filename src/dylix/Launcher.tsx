@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 
 import Icon from './Icons';
 import Intro from './Intro';
-import Rain from './Rain';
 import StoreProvider from './StoreProvider';
 import { ART } from './config';
 import FilesPage from './screens/FilesPage';
@@ -11,23 +10,22 @@ import ModsPage from './screens/ModsPage';
 import PlayPage from './screens/PlayPage';
 import ServersPage from './screens/ServersPage';
 import SettingsPage from './screens/SettingsPage';
-import { readJson } from './storage';
 import { useStore, useWords } from './store';
 import type { PageId } from './types';
 import './dylix.css';
 
 const PAGES: { id: PageId; art: string; Screen: () => React.JSX.Element }[] = [
-  { id: 'play', art: ART.street, Screen: PlayPage },
-  { id: 'servers', art: ART.skyline, Screen: ServersPage },
-  { id: 'mods', art: ART.garage, Screen: ModsPage },
-  { id: 'files', art: ART.garage, Screen: FilesPage },
-  { id: 'settings', art: ART.skyline, Screen: SettingsPage },
+  { id: 'play', art: ART.play, Screen: PlayPage },
+  { id: 'servers', art: ART.servers, Screen: ServersPage },
+  { id: 'mods', art: ART.mods, Screen: ModsPage },
+  { id: 'files', art: ART.station, Screen: FilesPage },
+  { id: 'settings', art: ART.highway, Screen: SettingsPage },
 ];
 
 function Shell() {
   const { settings, page, go } = useStore();
   const words = useWords();
-  const [intro, setIntro] = useState(() => settings.intro === 'always' || (settings.intro === 'once' && !readJson('dylix.introSeen', false)));
+  const [intro, setIntro] = useState(true);
   const main = useRef<HTMLElement>(null);
   const current = PAGES.find((p) => p.id === page) ?? PAGES[0];
   const zoom = settings.scale / 100;
@@ -45,7 +43,6 @@ function Shell() {
           {settings.backgrounds && (
             <div className="dx-back" data-page={page} aria-hidden="true">
               <img key={current.art} src={current.art} alt="" />
-              {settings.rain && settings.animations && settings.quality !== 'low' && page === 'play' && <Rain drops={settings.quality === 'high' ? 90 : 40} />}
             </div>
           )}
           <nav className="dx-nav" aria-label="Dylix">
