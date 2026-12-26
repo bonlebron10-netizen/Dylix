@@ -1,18 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { INTRO_SECONDS, INTRO_VIDEO, LOGO } from './config';
+import { INTRO_MUSIC, INTRO_SECONDS, INTRO_VIDEO, LOGO } from './config';
 import { pickVideoSeconds } from './speed';
-import { useWords } from './store';
+import { useStore, useWords } from './store';
 
 type Stage = 'text' | 'logo' | 'video';
 
 /** The opening: message, then the DLX logo, then the video with a loading bar. It cannot be skipped. */
 export default function Intro({ onDone }: { onDone: () => void }): React.JSX.Element {
   const words = useWords();
+  const { settings } = useStore();
   const [stage, setStage] = useState<Stage>('text');
   const [part, setPart] = useState(0);
   const [videoSeconds] = useState(pickVideoSeconds);
   const video = useRef<HTMLVideoElement>(null);
+  const music = useRef<HTMLAudioElement>(null);
   const done = useRef(onDone);
   useEffect(() => { done.current = onDone; });
 
@@ -35,10 +37,14 @@ export default function Intro({ onDone }: { onDone: () => void }): React.JSX.Ele
 
   useEffect(() => {
     const player = video.current;
+    const song = music.current;
     if (stage !== 'video' || !player) return;
     const play = (): void => {
       player.muted = true; // iPhone only starts silent video by itself
       player.play()?.catch(() => undefined);
+      // Silent if there is no song. A web browser waits for a tap before it allows sound.
+      if (document.hidden) song?.pause();
+      else song?.play()?.catch(() => undefined);
     };
     play();
     // If Low Power Mode stopped the video, a tap starts it. The same when coming back to the app.
@@ -47,6 +53,7 @@ export default function Intro({ onDone }: { onDone: () => void }): React.JSX.Ele
     return () => {
       document.removeEventListener('pointerdown', play);
       document.removeEventListener('visibilitychange', play);
+      song?.pause();
     };
   }, [stage]);
 
@@ -55,6 +62,7 @@ export default function Intro({ onDone }: { onDone: () => void }): React.JSX.Ele
     <div className="dx-intro" data-stage={stage}>
       {/* Loaded from the start, so it is ready when its turn comes */}
       <video ref={video} className="dx-intro-video" src={INTRO_VIDEO} muted loop playsInline preload="auto" aria-hidden="true" />
+      {settings.music && <audio ref={music} src={INTRO_MUSIC} loop preload="auto" />}
       {stage === 'text' && (
         <div className="dx-intro-text">
           <h1>{words.introTitle}</h1>

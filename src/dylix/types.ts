@@ -9,6 +9,7 @@ export interface Settings {
   accent: 'violet' | 'blue' | 'glitch';
   defaultPage: PageId;
   animations: boolean;
+  music: boolean;
   scale: 90 | 100 | 110;
   backgrounds: boolean;
   quality: 'low' | 'medium' | 'high';

@@ -28,6 +28,8 @@ export type ArtId = keyof typeof ART;
 
 export const LOGO = './dylix/dlx-logo.gif';
 export const INTRO_VIDEO = './dylix/intro.mp4';
+/** Your song. Put the file in public/dylix with this name. Without it, the opening is silent. */
+export const INTRO_MUSIC = './dylix/music.mp3';
 
 /** Describes the game file you will share later. See public/dylix/game-file.json */
 export const GAME_FILE_INFO = './dylix/game-file.json';

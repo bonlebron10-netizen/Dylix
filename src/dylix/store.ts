@@ -9,6 +9,7 @@ export const DEFAULT_SETTINGS: Settings = {
   accent: 'violet',
   defaultPage: 'play',
   animations: true,
+  music: true,
   scale: 100,
   backgrounds: true,
   quality: 'high',

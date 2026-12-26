@@ -21,6 +21,7 @@ function General() {
       <Row title="Language" note="Changes the opening, the menu and the Play screen. Other screens are in English for now."><Choice label="Language" value={settings.language} options={[['en', 'English'], ['es', 'Español'], ['fr', 'Français']]} onChange={(language) => change({ language })} /></Row>
       <Row title="Theme"><Choice label="Theme" value={settings.theme} options={[['midnight', 'Midnight'], ['black', 'Pure black']]} onChange={(theme) => change({ theme })} /></Row>
       <Row title="Accent color"><Choice label="Accent color" value={settings.accent} options={[['violet', 'Violet'], ['blue', 'Blue'], ['glitch', 'Glitch red']]} onChange={(accent) => change({ accent })} /></Row>
+      <Row title="Opening music" note="Plays with the video when Dylix starts."><Toggle label="Opening music" on={settings.music} onChange={(music) => change({ music })} /></Row>
       <Row title="First screen" note="Where Dylix starts."><Choice label="First screen" value={settings.defaultPage} options={pages.map((p) => [p, words[p]])} onChange={(defaultPage) => change({ defaultPage })} /></Row>
       <Planned title="Notifications" note="Needs Apple push notification setup." />
       <Row title="Reset settings" note="Your files and servers stay."><Button onClick={() => { resetSettings(); toast('Settings are back to the start.'); }}>Reset</Button></Row>

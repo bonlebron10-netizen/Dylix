@@ -21,6 +21,9 @@ Build, sync, push and make a new IPA after each change.
 - **Message:** `introTitle` and `introBody` in `src/dylix/i18n.ts`.
 - **Video:** `public/dylix/intro.mp4`, at least 1:50 long.
 
+## Add music
+Put your song in `public/dylix` with the name `music.mp3`. Turn it on or off in Settings, General.
+
 ## Share the game file later
 Run `node dylix-game-file.mjs "C:\path\to\your-file" 0.1`. Dylix then checks that each player has the complete file.
 
