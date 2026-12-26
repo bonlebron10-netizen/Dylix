@@ -4,7 +4,7 @@ const config: CapacitorConfig = {
   appId: 'com.dylix.app',
   appName: 'Dylix',
   webDir: 'dist',
-  bundledWebRuntime: false
+  backgroundColor: '#000000',
 };
 
 export default config;
